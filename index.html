@@ -951,27 +951,8 @@ precio.textContent = producto.price != null
 
 const botonWhatsApp = document.createElement("a");
 
-botonWhatsApp.className = "boton boton-whatsapp";
-
-botonWhatsApp.href =
-  "https://wa.me/5492235895836?text=" +
-  encodeURIComponent(
-    "¡Hola! Quisiera consultar por el producto: " +
-    producto.name +
-    ". ¿Me podrían dar más información?"
-  );
-
-botonWhatsApp.target = "_blank";
-botonWhatsApp.rel = "noopener noreferrer";
-
-botonWhatsApp.innerHTML =
-  '<svg class="icono-whatsapp" viewBox="0 0 24 24" aria-hidden="true">' +
-  '<path fill="currentColor" d="M20.52 3.48A11.87 11.87 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.95L0 24l6.28-1.65a11.9 11.9 0 0 0 5.8 1.5h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.5-8.44z"/>' +
-  '</svg> Consultar por WhatsApp';
-
-info.append(nombre, precio, botonWhatsApp);
+info.append(nombre, precio);
 tarjeta.appendChild(info);
-
      
 
         contenedor.appendChild(tarjeta);
