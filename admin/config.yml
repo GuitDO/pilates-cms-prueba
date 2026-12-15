@@ -48,3 +48,20 @@ collections:
                   label: "Video"
                   name: "video"
                   widget: "file"
+
+  - name: "novedades"
+    label: "Novedades"
+    files:
+      - name: "anuncio"
+        label: "Anuncio de la página"
+        file: "content/news.json"
+        fields:
+          - name: "active"
+            label: "Mostrar novedad"
+            widget: "boolean"
+          - name: "title"
+            label: "Título de la novedad"
+            widget: "string"
+          - name: "message"
+            label: "Texto de la novedad"
+            widget: "text"
