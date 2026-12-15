@@ -716,22 +716,23 @@
       </div>
 
       
-      <div class="imagen-portada anuncio-chair">
+<div class="imagen-portada anuncio-chair" id="anuncio-chair">
   <img
     class="logo-anuncio"
-   src="/uploads/alma-pilates-logo.jpg.JPG"
+    src="/uploads/alma-pilates-logo.jpg.JPG"
     alt="Alma Pilates"
   >
 
-  <p class="etiqueta-anuncio">✦ NUEVO INGRESO ✦</p>
+  <p class="etiqueta-anuncio" id="etiqueta-anuncio">
+    ✦ NUEVO INGRESO ✦
+  </p>
 
-  <h2>¡Llegó el Chair!</h2>
+  <h2 id="titulo-anuncio">¡Llegó el Chair!</h2>
 
-  <p class="texto-anuncio">
+  <p class="texto-anuncio" id="texto-anuncio">
     Un nuevo equipo se suma a Alma Pilates
     para acompañar cada movimiento.
   </p>
-
 </div>
 
   <div class="franja">
@@ -983,6 +984,46 @@ tarjeta.appendChild(info);
   }
 
   cargarProductos();
+
+  // CARGAR NOVEDADES DESDE DECAP TURBO
+
+async function cargarNovedad() {
+  const anuncio = document.getElementById("anuncio-chair");
+
+  if (!anuncio) return;
+
+  try {
+    const respuesta = await fetch("/content/news.json");
+
+    if (!respuesta.ok) {
+      throw new Error("No se pudo cargar la novedad");
+    }
+
+    const novedad = await respuesta.json();
+
+    if (!novedad.active) {
+      anuncio.style.display = "none";
+      return;
+    }
+
+    anuncio.style.display = "";
+
+    document.getElementById("etiqueta-anuncio").textContent =
+      "✦ NUEVO INGRESO ✦";
+
+    document.getElementById("titulo-anuncio").textContent =
+      novedad.title || "";
+
+    document.getElementById("texto-anuncio").textContent =
+      novedad.message || "";
+
+  } catch (error) {
+    console.error("Error al cargar la novedad:", error);
+  }
+}
+
+cargarNovedad();
+  
 
   // VISOR DE IMÁGENES AMPLIADAS
 
